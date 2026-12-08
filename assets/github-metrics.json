@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:14:21+00:00",
+  "updated_at": "2026-12-08T16:56:44+00:00",
   "user": "sizwinz",
   "repositories": {
     "sizwinz/StudySage-Offline-Online-AI-Note-Assistant": 12,
@@ -42,7 +42,7 @@
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 2130266,
+      "bytes": 2149018,
       "color": "#3178c6"
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "name": "Rust",
-      "bytes": 864966,
+      "bytes": 975430,
       "color": "#dea584"
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "name": "PowerShell",
-      "bytes": 33031,
+      "bytes": 38175,
       "color": "#012456"
     },
     {
@@ -126,6 +126,11 @@
       "color": "#C1F12E"
     },
     {
+      "name": "NSIS",
+      "bytes": 249,
+      "color": null
+    },
+    {
       "name": "VBScript",
       "bytes": 231,
       "color": "#15dcdc"
@@ -139,12 +144,12 @@
   "contributions": {
     "startedAt": "2025-12-07T00:00:00Z",
     "endedAt": "2026-12-08T23:59:59Z",
-    "totalCommitContributions": 1941,
+    "totalCommitContributions": 1951,
     "totalPullRequestContributions": 91,
     "totalIssueContributions": 5,
     "totalRepositoriesWithContributedCommits": 39,
     "contributionCalendar": {
-      "totalContributions": 3013,
+      "totalContributions": 3027,
       "weeks": [
         {
           "contributionDays": [
@@ -1822,7 +1827,7 @@
             },
             {
               "date": "2026-12-08",
-              "contributionCount": 1
+              "contributionCount": 15
             }
           ]
         }
