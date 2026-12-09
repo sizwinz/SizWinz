@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T02:48:00+00:00",
+  "updated_at": "2026-12-09T17:04:04+00:00",
   "user": "sizwinz",
   "repositories": {
     "sizwinz/StudySage-Offline-Online-AI-Note-Assistant": 12,
@@ -47,7 +47,7 @@
     },
     {
       "name": "Python",
-      "bytes": 1916625,
+      "bytes": 1953850,
       "color": "#3572A5"
     },
     {
@@ -81,14 +81,14 @@
       "color": "#663399"
     },
     {
+      "name": "Shell",
+      "bytes": 52278,
+      "color": "#89e051"
+    },
+    {
       "name": "PowerShell",
       "bytes": 38175,
       "color": "#012456"
-    },
-    {
-      "name": "Shell",
-      "bytes": 26438,
-      "color": "#89e051"
     },
     {
       "name": "C++",
@@ -144,12 +144,12 @@
   "contributions": {
     "startedAt": "2025-12-07T00:00:00Z",
     "endedAt": "2026-12-09T23:59:59Z",
-    "totalCommitContributions": 1951,
+    "totalCommitContributions": 1954,
     "totalPullRequestContributions": 91,
     "totalIssueContributions": 5,
     "totalRepositoriesWithContributedCommits": 39,
     "contributionCalendar": {
-      "totalContributions": 3027,
+      "totalContributions": 3031,
       "weeks": [
         {
           "contributionDays": [
@@ -1831,7 +1831,7 @@
             },
             {
               "date": "2026-12-09",
-              "contributionCount": 0
+              "contributionCount": 4
             }
           ]
         }
