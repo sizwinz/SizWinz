@@ -18,3 +18,10 @@ class ReadmeLayoutTests(unittest.TestCase):
                 sections.append(match[1])
         self.assertEqual(depth, 0)
         self.assertEqual(sections, ['About me', 'Setup & current activity', 'Tech stack', 'Quotes I live by'])
+
+    def test_requested_project_rows(self):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+        from build_cards import CARDS
+        self.assertEqual([c[0] for c in CARDS['main']], ['pocketmc', 'msm', 'soundshift', 'ds-labs'])
+        self.assertEqual([c[0] for c in CARDS['gallery']], ['folderpainter', 'studysage', 'serverpulse', 'watchmark', 'pocketmc-linux', 'skyblock', 'skillwise', 'campus', 'repositories'])

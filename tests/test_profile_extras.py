@@ -21,3 +21,13 @@ class SetupPanelTests(unittest.TestCase):
             root = ET.fromstring(setup_panel(theme))
             labels = [e.text for e in root.iter('{http://www.w3.org/2000/svg}text')]
             self.assertEqual(labels, ['MY SETUP'])
+
+class FooterLogoTests(unittest.TestCase):
+    def test_dslabs_button_uses_supplied_logo_paths(self):
+        from build_profile_extras import footer_button
+        for theme in ('dark', 'light'):
+            root = ET.fromstring(footer_button('dslabs', 'DS Labs', theme))
+            logo = root.find(".//*[@data-role='dslabs-logo']")
+            self.assertIsNotNone(logo)
+            self.assertEqual(len(list(logo.iter('{http://www.w3.org/2000/svg}path'))), 2)
+            self.assertNotIn('DS', [e.text for e in root.iter('{http://www.w3.org/2000/svg}text')])

@@ -10,52 +10,31 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
-HIGH_RES_CARDS = {'pocketmc', 'msm', 'studysage', 'gitfetch', 'skillwise',
-                  'serverpulse', 'schemesetu', 'ecospot'}
-CARDS = {'main': [('pocketmc', 'PocketMC', 'https://github.com/PocketMC/pocket-mc-windows', 0, 0, 248, 350),
-          ('msm',
-           'MSM',
-           'https://github.com/sizwinz/MSM-minecraft-server-manager-termux',
-           248,
-           0,
-           248,
-           350),
-          ('studysage',
-           'StudySage',
-           'https://github.com/sizwinz/StudySage-Offline-Online-AI-Note-Assistant',
-           496,
-           0,
-           248,
-           350),
-          ('ds-labs', 'DS Labs', 'https://github.com/DS-labs-33', 0, 350, 744, 115)],
- 'gallery': [('gitfetch', 'GitFetch', 'https://github.com/sizwinz/GitFetch', 0, 0, 248, 275),
-             ('skillwise', 'SkillWise', 'https://github.com/sizwinz/SkillWise', 248, 0, 248, 275),
-             ('serverpulse', 'ServerPulse', 'https://github.com/sizwinz/ServerPulse', 496, 0, 248, 275),
-             ('watchmark', 'WatchMark', 'https://github.com/sizwinz/WatchMark', 0, 275, 248, 115),
-             ('campus',
-              'Campus Assistant',
-              'https://github.com/DS-Labs-33/Campus-Assistant',
-              248,
-              275,
-              248,
-              115),
-             ('pocketmc-linux',
-              'PocketMC on Linux',
-              'https://github.com/PocketMC/pocket-mc-linux-mac',
-              496,
-              275,
-              248,
-              115),
-             ('repositories',
-              'More repositories',
-              'https://github.com/sizwinz?tab=repositories',
-              0,
-              390,
-              744,
-              86)],
- 'hackathon': [('schemesetu', 'SchemeSetu', 'https://github.com/sizwinz/SchemeSetu', 0, 0, 372, 300),
-               ('ecospot', 'EcoSpot', 'https://ecospot-web.onrender.com', 372, 0, 372, 300),
-               ('closing', 'Design · Engineer · Ship', None, 0, 300, 744, 65)]}
+HIGH_RES_CARDS = {'pocketmc', 'msm', 'soundshift', 'folderpainter', 'studysage', 'gitfetch', 'serverpulse', 'schemesetu', 'ecospot'}
+CARDS = {
+    'main': [
+        ('pocketmc', 'PocketMC', 'https://github.com/PocketMC/pocket-mc-windows', 0, 0, 248, 350),
+        ('msm', 'MSM', 'https://github.com/sizwinz/MSM-minecraft-server-manager-termux', 248, 0, 248, 350),
+        ('soundshift', 'SoundShift', 'https://github.com/sizwinz/SoundShift', 496, 0, 248, 350),
+        ('ds-labs', 'DS Labs', 'https://github.com/DS-labs-33', 0, 350, 744, 115),
+    ],
+    'gallery': [
+        ('folderpainter', 'FolderPainter', 'https://github.com/sizwinz/FolderPainter', 0, 0, 248, 275),
+        ('studysage', 'StudySage', 'https://github.com/sizwinz/StudySage-Offline-Online-AI-Note-Assistant', 248, 0, 248, 275),
+        ('serverpulse', 'ServerPulse', 'https://github.com/sizwinz/ServerPulse', 496, 0, 248, 275),
+        ('watchmark', 'WatchMark', 'https://github.com/sizwinz/WatchMark', 0, 275, 248, 115),
+        ('pocketmc-linux', 'PocketMC Linux & macOS', 'https://github.com/PocketMC/pocket-mc-linux-mac', 248, 275, 248, 115),
+        ('skyblock', 'SkyBlock Extractor', 'https://github.com/sizwinz/Hypixel-SkyBlock-Profile-Extractor', 496, 275, 248, 115),
+        ('skillwise', 'SkillWise', 'https://github.com/sizwinz/SkillWise', 124, 390, 248, 115),
+        ('campus', 'Campus Assistant', 'https://github.com/DS-Labs-33/Campus-Assistant', 372, 390, 248, 115),
+        ('repositories', 'More repositories', 'https://github.com/sizwinz?tab=repositories', 0, 505, 744, 86),
+    ],
+    'hackathon': [
+        ('schemesetu', 'SchemeSetu', 'https://github.com/sizwinz/SchemeSetu', 0, 0, 372, 300),
+        ('ecospot', 'EcoSpot', 'https://ecospot-web.onrender.com', 372, 0, 372, 300),
+        ('closing', 'Design · Engineer · Ship', None, 0, 300, 744, 65),
+    ],
+}
 
 def star_badge(stars, x, y, theme, font_size=28):
     """The threshold is strictly greater than five; missing counts stay hidden."""
@@ -88,6 +67,8 @@ def title_row(original, title, stars, theme, align_name=True, crop=None):
     for element in root.iter(f'{{{namespace}}}text'):
         if ''.join(element.itertext()).strip() != title:
             continue
+        if align_name and element.get('y') not in ('402', '636'):
+            continue
         if align_name:
             element.set('text-anchor', 'start')
             element.set('x', '48')
@@ -97,7 +78,8 @@ def title_row(original, title, stars, theme, align_name=True, crop=None):
             viewport = parents[viewport]
         view_box = [float(value) for value in viewport.get('viewBox').split()]
         badge = star_badge(stars, view_box[0] + view_box[2] - 48,
-                           element.get('y'), theme)
+                           element.get('y') if align_name else 48, theme,
+                           font_size=28 if align_name else 22)
         if badge:
             parent.append(ET.fromstring(badge))
         break
@@ -119,7 +101,7 @@ def main():
                 # Only illustration cards use a left-name/right-stars footer.
                 # Compact info/navigation cards keep their centered text, and
                 # hackathon cards retain their existing heading alignment.
-                align_name = slug in ('pocketmc', 'msm', 'studysage', 'gitfetch', 'skillwise', 'serverpulse')
+                align_name = slug in ('pocketmc', 'msm', 'soundshift', 'folderpainter', 'studysage', 'serverpulse')
                 inner = title_row(original, title, stars, theme, align_name,
                                   (x, y, width, height))
                 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * 2}" '

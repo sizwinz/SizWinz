@@ -42,3 +42,8 @@ Thumbnail encoding for other uses requires Pillow and leaves original PNGs untou
 Each linked tile contains only the card subtrees visible in its crop, keeping
 bitmap payloads small. Compact text cards retain their original centered text.
 The stats panel and automatic metrics workflow continue to use the same data.
+
+## December 2026 project refresh
+- FolderPainter card embeds the actual `docs/screenshot.png` from sizwinz/FolderPainter.
+- SoundShift cover uses its actual `public/app-logo.png` with vector typography; it does not depict an application screenshot.
+- StudySage reuses the existing project artwork, fitted into its new gallery card.

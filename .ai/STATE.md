@@ -31,3 +31,15 @@ No remaining implementation tasks. For profile copy edits, update both README.md
 - Regression test was observed failing before implementation; all 13 tests now pass. README regeneration and diff whitespace checks pass.
 - Browser visual inspection was blocked because file URLs are not allowed. Rendered visual review remains unverified.
 - Changes are local and uncommitted. Next action: review the generated link-dslabs-dark.svg and link-dslabs-light.svg, then publish when authorized.
+
+## Project selection refresh - December 9
+- Implemented requested rows: PocketMC / MSM / SoundShift; FolderPainter / StudySage / ServerPulse; WatchMark / PocketMC Linux & macOS / SkyBlock Extractor; centered compact SkillWise / Campus Assistant, then More repositories and existing hackathons.
+- Updated composed connector routes, independent card crops, README generator, and dark/light assets together. Existing biography and unrelated uncommitted DS Labs generator fix preserved.
+- Added FolderPainter screenshot and SoundShift logo from their local repositories. SoundShift uses a brand cover; StudySage artwork is fitted without cutting off its logo. Correct stack labels on new cards.
+- One row-order regression was confirmed failing before implementation; all 14 tests pass. Image references and repeat regeneration verified. Both themed project previews inspected through local rasterization. Browser helper remains unavailable.
+- Work is local, not committed or published. Next action: review .preview-projects-dark.png and .preview-projects-light.png, then publish if requested.
+
+## Publication - December 9
+- User approved the layout and requested commit/push. Included the pending DS Labs generator regression fix so regeneration retains the already-published logo.
+- Pre-publication: all 14 tests pass, README regeneration produces no changes, staged diff checks pass, and origin/main matches the local base.
+- Local visual review is complete for both project themes. Publishing these verified changes to origin/main; hosted CI result must be checked after push.

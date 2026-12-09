@@ -17,13 +17,14 @@ DEST = ROOT / "assets"
 DEST.mkdir(exist_ok=True)
 SRC = {
     "main": [
-        "source/feature-pocketmc", "source/feature-msm", "source/feature-studysage",
+        "source/feature-pocketmc", "source/feature-msm", "source/feature-soundshift",
         "source/info-0",
     ],
     "gallery": [
-        "source/gallery-gitfetch", "source/gallery-skillwise",
+        "source/gallery-folderpainter", "source/gallery-studysage",
         "source/gallery-serverpulse", "source/info-small-0",
-        "assets/connected-info-campus", "source/info-small-2", "source/archive",
+        "source/info-pocketmc-platforms", "source/info-skyblock",
+        "source/info-skillwise", "source/info-campus", "source/archive",
     ],
     "hackathon": [
         "assets/hackathon-schemesetu", "assets/hackathon-ecospot", "source/closing",
@@ -37,7 +38,8 @@ XML_NS = "http://www.w3.org/2000/svg"
 
 PROJECT_ART = {
     'feature-pocketmc': 'pocketmc', 'feature-msm': 'msm',
-    'feature-studysage': 'studysage', 'gallery-gitfetch': 'gitfetch',
+    'feature-soundshift': 'soundshift', 'gallery-folderpainter': 'folderpainter',
+    'gallery-studysage': 'studysage', 'feature-studysage': 'studysage', 'gallery-gitfetch': 'gitfetch',
     'gallery-skillwise': 'skillwise', 'gallery-serverpulse': 'serverpulse',
     'hackathon-schemesetu': 'schemesetu', 'hackathon-ecospot': 'ecospot',
 }
@@ -59,7 +61,7 @@ def project_cover(raw: str, name: str) -> str:
     # Preserve fine logo edges and UI detail from the full-resolution artwork.
     # Delivery JPEG thumbnails introduce avoidable resize/compression loss.
     path = DEST / 'project-art' / f'{slug}.png'
-    if not path.exists():
+    if slug != 'soundshift' and not path.exists():
         raise FileNotFoundError(f'Missing project cover: {path}')
     root = ET.fromstring(f'<svg xmlns="{XML_NS}">{raw}</svg>')
     ET.register_namespace('', XML_NS)
@@ -86,7 +88,23 @@ def project_cover(raw: str, name: str) -> str:
             elif e.get('y') == '462':
                 e.set('y', '469'); labels.append(e)
     result = ''.join(ET.tostring(e, encoding='unicode') for e in defs + frames)
-    result += bitmap(path, *bounds)
+    if slug == 'soundshift':
+        # Brand-led cover uses the actual application logo, with no invented UI.
+        result += '<rect x="32" y="35" width="560" height="548" fill="#eef8f6"/>'
+        result += bitmap(DEST / 'project-logos/soundshift.png', 182, 85, 260, 260, 'meet')
+        result += ('<g font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle">'
+                   '<text x="312" y="397" font-size="60" font-weight="700" fill="#142f32">SoundShift</text>'
+                   '<text x="312" y="449" font-size="23" fill="#35585b">Spotify ↔ YouTube Music</text>'
+                   '<text x="312" y="506" font-size="21" fill="#35585b">MOVE · MATCH · SYNC</text></g>')
+    elif slug == 'studysage' and name.split('/')[-1].startswith('gallery-'):
+        result += '<rect x="32" y="24" width="560" height="325" fill="#f1f7fb"/>'
+        result += bitmap(path, 267, 24, 325, 325, 'meet')
+        result += ('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#26334d">'
+                   '<text x="53" y="144" font-size="47" font-weight="700">Study</text>'
+                   '<text x="53" y="198" font-size="47" font-weight="700">Sage</text>'
+                   '<text x="53" y="250" font-size="21">AI note assistant</text></g>')
+    else:
+        result += bitmap(path, *bounds, fit='meet' if slug == 'folderpainter' else 'slice')
     # Poster artwork already contains prominent project branding.
     result += ''.join(ET.tostring(e, encoding='unicode') for e in labels)
     return result
@@ -124,14 +142,17 @@ def connection_details(group: str, theme: str) -> str:
     elif group == 'gallery':
         signals = ('M186 30H208M536 30H558M372 35V42'
                    'M124 241V249M372 241V249M620 241V249'
-                   'M186 262H208M536 262H558M372 382V390')
+                   'M186 262H208M536 262H558M186 377H208M536 377H558M372 497V505')
         for x in (124, 372, 620):
             cap(x, 42 + 16 * scale)
             cap(x, 42 + 460 * scale)
         for x in (124, 372, 620):
             cap(x, 281 + 16 * scale)
             cap(x, 281 + 160 * scale)
-        cap(372, 397 + 16 * scale)
+        for x in (248, 496):
+            cap(x, 396 + 16 * scale)
+            cap(x, 396 + 160 * scale)
+        cap(372, 512 + 16 * scale)
     else:
         signals = 'M186 35V49M558 35V49M248 285H270M474 285H496M372 294V301'
         for x in (186, 558):
@@ -210,18 +231,21 @@ def compose(group: str, theme: str) -> str:
         body += embed(art[3], theme, 248, 366, 248, 76.308, "0 0 624 192")
 
     elif group == "gallery":
-        height = 476
+        height = 591
         body = (
             route("M372 10V30M124 30H620M124 30V48M372 30V48M620 30V48", wire)
             + route("M124 225V288M372 225V288M620 225V288M124 262H620", wire)
-            + route("M124 345V369M372 345V404M620 345V369M124 369H620", wire)
+            + route("M124 345V377H620V345M372 345V377M248 377V403M496 377V403", wire)
+            + route("M248 460V492H496V460M372 492V519", wire)
             + node(372, 10, orange)
         )
         for i in range(3):
             body += embed(art[i], theme, i * 248, 42, 248, 195.54, "0 0 624 492")
         for i in range(3):
             body += embed(art[3 + i], theme, i * 248, 281, 248, 76.308, "0 0 624 192")
-        body += embed(art[6], theme, 248, 397, 248, 76.308, "0 0 624 192")
+        for i in range(2):
+            body += embed(art[6 + i], theme, 124 + i * 248, 396, 248, 76.308, "0 0 624 192")
+        body += embed(art[8], theme, 248, 512, 248, 76.308, "0 0 624 192")
 
     else:
         height = 365

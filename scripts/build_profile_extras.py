@@ -71,7 +71,10 @@ def footer_button(slug, label, theme):
                  '<circle cx="31" cy="28" r="11"/><ellipse cx="31" cy="28" rx="5" ry="11"/>'
                  '<path d="M20 28H42M23 22H39M23 34H39"/></g>')
     else:
-        body += text(18, 33, 'DS', 17, accent, 700)
+        logo = ET.parse(ROOT / 'source/dslabs.svg').getroot()
+        paths = ''.join(f'<path d="{path.attrib["d"]}"/>' for path in logo)
+        body += (f'<svg x="18" y="15" width="26" height="26" viewBox="{logo.attrib["viewBox"]}" '
+                 f'data-role="dslabs-logo"><g fill="{accent}">{paths}</g></svg>')
     body += text(54, 33, label, 12, ink, 600)
     return document(body, 176, 56, label)
 
