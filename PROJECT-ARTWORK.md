@@ -44,6 +44,14 @@ bitmap payloads small. Compact text cards retain their original centered text.
 The stats panel and automatic metrics workflow continue to use the same data.
 
 ## December 2026 project refresh
-- FolderPainter card embeds the actual `docs/screenshot.png` from sizwinz/FolderPainter.
-- SoundShift cover uses its actual `public/app-logo.png` with vector typography; it does not depict an application screenshot.
+- FolderPainter uses a generated landscape banner grounded in its actual logo and docs/screenshot.png.
+- SoundShift uses a generated square banner grounded in its actual silver logo, with Spotify/YouTube Music playlist motifs.
 - StudySage reuses the existing project artwork, fitted into its new gallery card.
+
+
+## Generated banners - December 2026
+Built-in imagegen created the replacement SoundShift and FolderPainter artwork.
+- SoundShift: square premium poster matching the existing PocketMC family; preserve the real silver S/music-note logo, white background, mint/ice-blue ribbons, playlist sheets, prominent SoundShift title, Spotify ↔ YouTube Music subtitle, Move • Match • Sync feature pill. Keep branding readable at card size.
+- FolderPainter: landscape 16:9 banner matching ServerPulse; preserve the golden folder/brush logo, peach/apricot palette, prominent FolderPainter title and Windows Folder Customization subtitle, Color • Customize • Organize feature strip, with a right-side app mockup based on the supplied actual screenshot. The banner is promotional artwork, not an unmodified screenshot.
+
+Final full-resolution assets: assets/project-art/soundshift.png and assets/project-art/folderpainter.png. Cards embed the full PNGs, and original generated outputs remain in the Codex generated_images directory.

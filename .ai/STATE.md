@@ -43,3 +43,11 @@ No remaining implementation tasks. For profile copy edits, update both README.md
 - User approved the layout and requested commit/push. Included the pending DS Labs generator regression fix so regeneration retains the already-published logo.
 - Pre-publication: all 14 tests pass, README regeneration produces no changes, staged diff checks pass, and origin/main matches the local base.
 - Local visual review is complete for both project themes. Publishing these verified changes to origin/main; hosted CI result must be checked after push.
+
+## Generated banner replacements - December 9
+- Created square SoundShift and landscape FolderPainter covers with built-in imagegen using existing cover style references and the actual project branding. FolderPainter also used its real screenshot as a reference.
+- Saved selected full-resolution outputs in assets/project-art/soundshift.png and assets/project-art/folderpainter.png. Updated delivery thumbnails/manifest and rebuilt both themes of composed sections and independent cards.
+- Removed the SoundShift vector placeholder rendering; both new covers now use the standard full-size PNG embedding path. Existing links, ordering, stars, frames and compact rows retained.
+- Exactly one new regression test was observed failing before implementation; all 15 tests now pass. Deterministic regeneration and whitespace checks pass. Both banners and their themed card renders were visually inspected.
+- Changes are local, uncommitted and not pushed. Next action: publish the banner replacement when requested.
+- Publication authorized by the user: use the generated banners on the GitHub profile. All 15 tests pass; synchronized the latest automated metrics before committing. Publishing the themed banner assets and generator integration to origin/main.

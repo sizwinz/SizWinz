@@ -61,7 +61,7 @@ def project_cover(raw: str, name: str) -> str:
     # Preserve fine logo edges and UI detail from the full-resolution artwork.
     # Delivery JPEG thumbnails introduce avoidable resize/compression loss.
     path = DEST / 'project-art' / f'{slug}.png'
-    if slug != 'soundshift' and not path.exists():
+    if not path.exists():
         raise FileNotFoundError(f'Missing project cover: {path}')
     root = ET.fromstring(f'<svg xmlns="{XML_NS}">{raw}</svg>')
     ET.register_namespace('', XML_NS)
@@ -88,15 +88,7 @@ def project_cover(raw: str, name: str) -> str:
             elif e.get('y') == '462':
                 e.set('y', '469'); labels.append(e)
     result = ''.join(ET.tostring(e, encoding='unicode') for e in defs + frames)
-    if slug == 'soundshift':
-        # Brand-led cover uses the actual application logo, with no invented UI.
-        result += '<rect x="32" y="35" width="560" height="548" fill="#eef8f6"/>'
-        result += bitmap(DEST / 'project-logos/soundshift.png', 182, 85, 260, 260, 'meet')
-        result += ('<g font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle">'
-                   '<text x="312" y="397" font-size="60" font-weight="700" fill="#142f32">SoundShift</text>'
-                   '<text x="312" y="449" font-size="23" fill="#35585b">Spotify ↔ YouTube Music</text>'
-                   '<text x="312" y="506" font-size="21" fill="#35585b">MOVE · MATCH · SYNC</text></g>')
-    elif slug == 'studysage' and name.split('/')[-1].startswith('gallery-'):
+    if slug == 'studysage' and name.split('/')[-1].startswith('gallery-'):
         result += '<rect x="32" y="24" width="560" height="325" fill="#f1f7fb"/>'
         result += bitmap(path, 267, 24, 325, 325, 'meet')
         result += ('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#26334d">'
@@ -104,7 +96,7 @@ def project_cover(raw: str, name: str) -> str:
                    '<text x="53" y="198" font-size="47" font-weight="700">Sage</text>'
                    '<text x="53" y="250" font-size="21">AI note assistant</text></g>')
     else:
-        result += bitmap(path, *bounds, fit='meet' if slug == 'folderpainter' else 'slice')
+        result += bitmap(path, *bounds)
     # Poster artwork already contains prominent project branding.
     result += ''.join(ET.tostring(e, encoding='unicode') for e in labels)
     return result

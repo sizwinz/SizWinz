@@ -25,3 +25,29 @@ class ReadmeLayoutTests(unittest.TestCase):
         from build_cards import CARDS
         self.assertEqual([c[0] for c in CARDS['main']], ['pocketmc', 'msm', 'soundshift', 'ds-labs'])
         self.assertEqual([c[0] for c in CARDS['gallery']], ['folderpainter', 'studysage', 'serverpulse', 'watchmark', 'pocketmc-linux', 'skyblock', 'skillwise', 'campus', 'repositories'])
+
+    def test_generated_banner_fills_each_new_project_cover(self):
+        import base64
+        import sys
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+        import build_composed
+        with TemporaryDirectory() as directory:
+            dest = Path(directory)
+            (dest / 'project-art').mkdir()
+            payload = b'generated banner fixture'
+            expected = 'data:image/png;base64,' + base64.b64encode(payload).decode()
+            for slug, source, bounds in [('soundshift', 'feature-soundshift', (32, 35, 560, 548)),
+                                          ('folderpainter', 'gallery-folderpainter', (32, 24, 560, 325))]:
+                (dest / 'project-art' / (slug + '.png')).write_bytes(payload)
+                raw = '<path d="M0 0"/><text y="636">Project</text>'
+                with patch.object(build_composed, 'DEST', dest):
+                    result = build_composed.project_cover(raw, source)
+                from xml.etree import ElementTree as ET
+                root = ET.fromstring('<svg xmlns="http://www.w3.org/2000/svg">' + result + '</svg>')
+                images = list(root.iter('{http://www.w3.org/2000/svg}image'))
+                self.assertEqual(len(images), 1)
+                self.assertEqual(images[0].get('href'), expected)
+                self.assertEqual(tuple(float(images[0].get(k)) for k in ('x','y','width','height')), bounds)
+                self.assertEqual(images[0].get('preserveAspectRatio'), 'xMidYMid slice')
