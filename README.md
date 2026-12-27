@@ -13,14 +13,7 @@ Regenerate README: python scripts/make_readme.py
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(min-width: 1280px) and (prefers-color-scheme: dark)" srcset="./assets/bio-wide-dark.png" width="744" height="76" />
-    <source media="(min-width: 1280px) and (prefers-color-scheme: light)" srcset="./assets/bio-wide-light.png" width="744" height="76" />
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bio-narrow-dark.png" />
-    <img src="./assets/bio-narrow-light.png" width="280" height="161" alt="Sahaj Italiya — Computer Engineering student and software builder" />
-  </picture>
-</p>
+---
 
 <p align="center">
   <picture>
