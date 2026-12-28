@@ -54,7 +54,7 @@ Regenerate README: python scripts/make_readme.py
 </p>
 
 <p align="center">
-  <a href="https://github.com/sizwinz" title="GitHub statistics"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats-dark.svg" /><img src="./assets/github-stats-light.svg" width="744" height="412" alt="SizWinz GitHub statistics: project stars, contributions, languages and streaks" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats-dark.svg" /><img src="./assets/github-stats-light.svg" width="744" height="412" alt="SizWinz GitHub statistics: project stars, contributions, languages and streaks" /></picture>
 </p>
 
 <p align="center">

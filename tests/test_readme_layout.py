@@ -51,3 +51,9 @@ class ReadmeLayoutTests(unittest.TestCase):
                 self.assertEqual(images[0].get('href'), expected)
                 self.assertEqual(tuple(float(images[0].get(k)) for k in ('x','y','width','height')), bounds)
                 self.assertEqual(images[0].get('preserveAspectRatio'), 'xMidYMid slice')
+
+    def test_github_stats_card_has_no_profile_link(self):
+        readme = (Path(__file__).resolve().parents[1] / 'README.md').read_text(encoding='utf-8')
+        self.assertNotIn('href="https://github.com/sizwinz" title="GitHub statistics"', readme)
+        self.assertIn('srcset="./assets/github-stats-dark.svg"', readme)
+        self.assertIn('src="./assets/github-stats-light.svg"', readme)
