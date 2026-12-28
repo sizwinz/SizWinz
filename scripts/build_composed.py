@@ -7,10 +7,12 @@ Uses HANCORE-inspired MIT-licensed source card frames from this repository.
 """
 from __future__ import annotations
 
-import re
 import base64
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from xml.sax.saxutils import escape
+
+from build_stats import FONT_DISPLAY, FONT_MONO, font_styles
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "assets"
@@ -54,8 +56,66 @@ def bitmap(path: Path, x, y, width, height, fit='slice') -> str:
             f'preserveAspectRatio="xMidYMid {fit}" href="data:{mime};base64,{data}"/>')
 
 
-def project_cover(raw: str, name: str) -> str:
-    slug = PROJECT_ART.get(name.split('/')[-1])
+HACKATHON_META = {
+    'hackathon-schemesetu': (
+        'SchemeSetu',
+        'SMART INDIA HACKATHON · 26092',
+        ['Next.js', 'TypeScript', 'React'],
+    ),
+    'hackathon-ecospot': (
+        'EcoSpot',
+        "HACKOUT '26 · DA-IICT",
+        ['React', 'TypeScript', 'FastAPI'],
+    ),
+}
+
+
+def hackathon_footer(slug: str, theme: str) -> str:
+    title, event_label, stack = HACKATHON_META[slug]
+    dark = theme == 'dark'
+    ink = '#e8e3d9' if dark else '#242b31'
+    border = '#353a3d' if dark else '#b9c0c1'
+    accent = THEMES[theme][1]
+    event_bg, event_stroke = ('#2a1d17', '#6a3921') if dark else ('#fceee5', '#e4bda6')
+    chip_bg, chip_stroke, chip_ink = (
+        ('#111416', '#2f3539', '#a9b2ba') if dark
+        else ('#e6e8e5', '#c3c9ca', '#445059')
+    )
+    parts = [
+        f'<path d="M33 388.5H711" stroke="{border}" stroke-width="1" fill="none"/>',
+        f'<text x="48" y="428" font-family="{FONT_DISPLAY}" font-size="27" '
+        f'font-weight="700" letter-spacing="-0.4" fill="{ink}">{escape(title)}</text>',
+    ]
+    event_w = round(len(event_label) * 7.6 + 24)
+    event_x = 696 - event_w
+    parts.append(
+        f'<rect x="{event_x}" y="406" width="{event_w}" height="24" rx="4" '
+        f'fill="{event_bg}" stroke="{event_stroke}" stroke-width="1"/>'
+        f'<text x="{event_x + event_w / 2:.1f}" y="422" text-anchor="middle" '
+        f'font-family="{FONT_MONO}" font-size="10.5" font-weight="700" '
+        f'letter-spacing="0.9" fill="{accent}">{escape(event_label)}</text>'
+    )
+    cx = 48
+    for tag in stack:
+        cw = round(len(tag) * 7.1 + 22)
+        parts.append(
+            f'<rect x="{cx}" y="445" width="{cw}" height="22" rx="4" '
+            f'fill="{chip_bg}" stroke="{chip_stroke}" stroke-width="1"/>'
+            f'<text x="{cx + cw / 2:.1f}" y="460" text-anchor="middle" '
+            f'font-family="{FONT_MONO}" font-size="11" font-weight="500" '
+            f'letter-spacing="0.2" fill="{chip_ink}">{escape(tag)}</text>'
+        )
+        cx += cw + 8
+    parts.append(
+        f'<path d="M648 456H684M677 449L684 456L677 463" stroke="{accent}" '
+        f'stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    return ''.join(parts)
+
+
+def project_cover(raw: str, name: str, theme: str = 'dark') -> str:
+    base_name = name.split('/')[-1]
+    slug = PROJECT_ART.get(base_name)
     if not slug:
         return raw
     # Preserve fine logo edges and UI detail from the full-resolution artwork.
@@ -70,25 +130,16 @@ def project_cover(raw: str, name: str) -> str:
     defs = [e for e in root if e.tag.endswith('defs')]
     frames = [e for e in root if e.tag.endswith('path')][:2]
     labels = []
-    if name.split('/')[-1].startswith('feature-'):
+    if base_name.startswith('feature-'):
         bounds = (32, 35, 560, 548)
         labels = [e for e in root if e.tag.endswith('text') and e.get('y') == '636']
-    elif name.split('/')[-1].startswith('gallery-'):
+    elif base_name.startswith('gallery-'):
         bounds = (32, 24, 560, 325)
         labels = [e for e in root if e.tag.endswith('text') and e.get('y') in ('402', '444')]
     else:
         bounds = (33, 92, 678, 296)
-        for e in root:
-            if not e.tag.endswith('text'):
-                continue
-            if e.get('y') == '126':
-                e.set('x', '48'); e.set('y', '413'); labels.append(e)
-            elif e.get('y') == '425':
-                e.set('y', '443'); labels.append(e)
-            elif e.get('y') == '462':
-                e.set('y', '469'); labels.append(e)
     result = ''.join(ET.tostring(e, encoding='unicode') for e in defs + frames)
-    if slug == 'studysage' and name.split('/')[-1].startswith('gallery-'):
+    if slug == 'studysage' and base_name.startswith('gallery-'):
         result += '<rect x="32" y="24" width="560" height="325" fill="#f1f7fb"/>'
         result += bitmap(path, 267, 24, 325, 325, 'meet')
         result += ('<g font-family="DejaVu Sans,Arial,sans-serif" fill="#26334d">'
@@ -97,8 +148,10 @@ def project_cover(raw: str, name: str) -> str:
                    '<text x="53" y="250" font-size="21">AI note assistant</text></g>')
     else:
         result += bitmap(path, *bounds)
-    # Poster artwork already contains prominent project branding.
-    result += ''.join(ET.tostring(e, encoding='unicode') for e in labels)
+    if base_name in HACKATHON_META:
+        result += hackathon_footer(base_name, theme)
+    else:
+        result += ''.join(ET.tostring(e, encoding='unicode') for e in labels)
     return result
 
 
@@ -186,7 +239,11 @@ def embed(name: str, theme: str, x: int, y: int,
             elif text.text == 'More repositories':
                 text.set('fill', accent)
             elif name == 'source/closing':
-                text.set('y', '53')
+                text.set('font-family', FONT_MONO)
+                text.set('font-size', '23')
+                text.set('font-weight', '700')
+                text.set('letter-spacing', '2.4')
+                text.set('y', '54')
                 text.set('dominant-baseline', 'middle')
         if name == 'source/info-0':
             frame = [e for e in root if e.tag.endswith('path')][1]
@@ -196,7 +253,7 @@ def embed(name: str, theme: str, x: int, y: int,
     if strip_hack_routes:
         # Reuse artwork only: the new parent owns the complete network.
         raw = raw[raw.index("<defs>"):]
-    raw = project_cover(raw, name)
+    raw = project_cover(raw, name, theme)
     ident = name.split("/")[-1] + str(x)
     for old, new in [("float", f"float-{ident}"), ("shadow", f"shadow-{ident}")]:
         raw = raw.replace(f'id="{old}"', f'id="{new}"')
@@ -242,7 +299,8 @@ def compose(group: str, theme: str) -> str:
     else:
         height = 365
         body = (
-            route("M372 7V23M186 23H558M186 23V63M558 23V63", wire)
+            font_styles()
+            + route("M372 7V23M186 23H558M186 23V63M558 23V63", wire)
             + route("M186 262V285M558 262V285M186 285H558M372 285V315", wire)
             + node(372, 7, orange) + node(372, 285, orange)
         )
