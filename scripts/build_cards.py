@@ -30,9 +30,9 @@ CARDS = {
         ('repositories', 'More repositories', 'https://github.com/sizwinz?tab=repositories', 0, 505, 744, 86),
     ],
     'hackathon': [
-        ('schemesetu', 'SchemeSetu', 'https://github.com/sizwinz/SchemeSetu', 0, 0, 372, 300),
-        ('ecospot', 'EcoSpot', 'https://ecospot-web.onrender.com', 372, 0, 372, 300),
-        ('closing', 'Design · Engineer · Ship', None, 0, 300, 744, 65),
+        ('schemesetu', 'SchemeSetu', 'https://github.com/sizwinz/SchemeSetu', 0, 0, 372, 320),
+        ('ecospot', 'EcoSpot', 'https://ecospot-web.onrender.com', 372, 0, 372, 320),
+        ('closing', 'Design · Engineer · Ship', None, 0, 320, 744, 65),
     ],
 }
 

@@ -53,7 +53,7 @@ Regenerate README: python scripts/make_readme.py
 </p>
 
 <p align="center">
-<a href="https://github.com/sizwinz/SchemeSetu" title="SchemeSetu"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-schemesetu-hq-dark.svg" /><img src="./assets/card-schemesetu-hq-light.svg" width="372" height="300" alt="SchemeSetu" align="top" /></picture></a><a href="https://github.com/sizwinz/EcoSpot" title="EcoSpot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-ecospot-hq-dark.svg" /><img src="./assets/card-ecospot-hq-light.svg" width="372" height="300" alt="EcoSpot" align="top" /></picture></a><br />
+<a href="https://github.com/sizwinz/SchemeSetu" title="SchemeSetu"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-schemesetu-hq-dark.svg" /><img src="./assets/card-schemesetu-hq-light.svg" width="372" height="320" alt="SchemeSetu" align="top" /></picture></a><a href="https://github.com/sizwinz/EcoSpot" title="EcoSpot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-ecospot-hq-dark.svg" /><img src="./assets/card-ecospot-hq-light.svg" width="372" height="320" alt="EcoSpot" align="top" /></picture></a><br />
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-closing-dark.svg" /><img src="./assets/card-closing-light.svg" width="744" height="65" alt="Design · Engineer · Ship" align="top" /></picture>
 </p>
 

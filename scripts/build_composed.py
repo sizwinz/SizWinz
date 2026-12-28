@@ -59,7 +59,7 @@ def bitmap(path: Path, x, y, width, height, fit='slice') -> str:
 HACKATHON_META = {
     'hackathon-schemesetu': (
         'SchemeSetu',
-        'SMART INDIA HACKATHON · 26092',
+        'SIH · PROBLEM 26092',
         ['Next.js', 'TypeScript', 'React'],
     ),
     'hackathon-ecospot': (
@@ -78,37 +78,37 @@ def hackathon_footer(slug: str, theme: str) -> str:
     accent = THEMES[theme][1]
     event_bg, event_stroke = ('#2a1d17', '#6a3921') if dark else ('#fceee5', '#e4bda6')
     chip_bg, chip_stroke, chip_ink = (
-        ('#111416', '#2f3539', '#a9b2ba') if dark
-        else ('#e6e8e5', '#c3c9ca', '#445059')
+        ('#111416', '#2f3539', '#b8c0c7') if dark
+        else ('#e6e8e5', '#c3c9ca', '#3e4a52')
     )
     parts = [
         f'<path d="M33 388.5H711" stroke="{border}" stroke-width="1" fill="none"/>',
-        f'<text x="48" y="428" font-family="{FONT_DISPLAY}" font-size="27" '
-        f'font-weight="700" letter-spacing="-0.4" fill="{ink}">{escape(title)}</text>',
+        f'<text x="48" y="440" font-family="{FONT_DISPLAY}" font-size="38" '
+        f'font-weight="700" letter-spacing="-0.6" fill="{ink}">{escape(title)}</text>',
     ]
-    event_w = round(len(event_label) * 7.6 + 24)
+    event_w = round(len(event_label) * 12.1 + 34)
     event_x = 696 - event_w
     parts.append(
-        f'<rect x="{event_x}" y="406" width="{event_w}" height="24" rx="4" '
-        f'fill="{event_bg}" stroke="{event_stroke}" stroke-width="1"/>'
-        f'<text x="{event_x + event_w / 2:.1f}" y="422" text-anchor="middle" '
-        f'font-family="{FONT_MONO}" font-size="10.5" font-weight="700" '
-        f'letter-spacing="0.9" fill="{accent}">{escape(event_label)}</text>'
+        f'<rect x="{event_x}" y="408" width="{event_w}" height="40" rx="6" '
+        f'fill="{event_bg}" stroke="{event_stroke}" stroke-width="1.5"/>'
+        f'<text x="{event_x + event_w / 2:.1f}" y="434.5" text-anchor="middle" '
+        f'font-family="{FONT_MONO}" font-size="18.5" font-weight="700" '
+        f'letter-spacing="0.6" fill="{accent}">{escape(event_label)}</text>'
     )
     cx = 48
     for tag in stack:
-        cw = round(len(tag) * 7.1 + 22)
+        cw = round(len(tag) * 12.2 + 30)
         parts.append(
-            f'<rect x="{cx}" y="445" width="{cw}" height="22" rx="4" '
-            f'fill="{chip_bg}" stroke="{chip_stroke}" stroke-width="1"/>'
-            f'<text x="{cx + cw / 2:.1f}" y="460" text-anchor="middle" '
-            f'font-family="{FONT_MONO}" font-size="11" font-weight="500" '
-            f'letter-spacing="0.2" fill="{chip_ink}">{escape(tag)}</text>'
+            f'<rect x="{cx}" y="464" width="{cw}" height="38" rx="6" '
+            f'fill="{chip_bg}" stroke="{chip_stroke}" stroke-width="1.2"/>'
+            f'<text x="{cx + cw / 2:.1f}" y="490" text-anchor="middle" '
+            f'font-family="{FONT_MONO}" font-size="19.5" font-weight="500" '
+            f'letter-spacing="0.1" fill="{chip_ink}">{escape(tag)}</text>'
         )
-        cx += cw + 8
+        cx += cw + 10
     parts.append(
-        f'<path d="M648 456H684M677 449L684 456L677 463" stroke="{accent}" '
-        f'stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<path d="M632 483H680M670 473L680 483L670 493" stroke="{accent}" '
+        f'stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
     )
     return ''.join(parts)
 
@@ -138,6 +138,10 @@ def project_cover(raw: str, name: str, theme: str = 'dark') -> str:
         labels = [e for e in root if e.tag.endswith('text') and e.get('y') in ('402', '444')]
     else:
         bounds = (33, 92, 678, 296)
+        if base_name in HACKATHON_META:
+            taller = 'M24 83H720V498L697 523H24Z'
+            for frame in frames:
+                frame.set('d', taller)
     result = ''.join(ET.tostring(e, encoding='unicode') for e in defs + frames)
     if slug == 'studysage' and base_name.startswith('gallery-'):
         result += '<rect x="32" y="24" width="560" height="325" fill="#f1f7fb"/>'
@@ -199,11 +203,11 @@ def connection_details(group: str, theme: str) -> str:
             cap(x, 396 + 160 * scale)
         cap(372, 512 + 16 * scale)
     else:
-        signals = 'M186 35V49M558 35V49M248 285H270M474 285H496M372 294V301'
+        signals = 'M186 35V49M558 35V49M248 305H270M474 305H496M372 314V321'
         for x in (186, 558):
             cap(x, 20 + 83 * .5)
-            cap(x, 20 + 483 * .5)
-        cap(372, 307 + 16 * scale)
+            cap(x, 20 + 523 * .5)
+        cap(372, 327 + 16 * scale)
     return (
         f'<g aria-label="Decorative connector signals and terminals">'
         f'<path d="{signals}" fill="none" stroke="{ink}" stroke-width="{3.5 * scale:.3f}"/>'
@@ -297,16 +301,16 @@ def compose(group: str, theme: str) -> str:
         body += embed(art[8], theme, 248, 512, 248, 76.308, "0 0 624 192")
 
     else:
-        height = 365
+        height = 385
         body = (
             font_styles()
             + route("M372 7V23M186 23H558M186 23V63M558 23V63", wire)
-            + route("M186 262V285M558 262V285M186 285H558M372 285V315", wire)
-            + node(372, 7, orange) + node(372, 285, orange)
+            + route("M186 282V305M558 282V305M186 305H558M372 305V335", wire)
+            + node(372, 7, orange) + node(372, 305, orange)
         )
-        body += embed(art[0], theme, 0, 20, 372, 274, "0 0 744 548", True)
-        body += embed(art[1], theme, 372, 20, 372, 274, "0 0 744 548", True)
-        body += embed(art[2], theme, 248, 307, 248, 48.487, "0 0 624 122")
+        body += embed(art[0], theme, 0, 20, 372, 294, "0 0 744 588", True)
+        body += embed(art[1], theme, 372, 20, 372, 294, "0 0 744 588", True)
+        body += embed(art[2], theme, 248, 327, 248, 48.487, "0 0 624 122")
 
     body += connection_details(group, theme)
     result = (
