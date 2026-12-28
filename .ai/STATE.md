@@ -51,3 +51,14 @@ No remaining implementation tasks. For profile copy edits, update both README.md
 - Exactly one new regression test was observed failing before implementation; all 15 tests now pass. Deterministic regeneration and whitespace checks pass. Both banners and their themed card renders were visually inspected.
 - Changes are local, uncommitted and not pushed. Next action: publish the banner replacement when requested.
 - Publication authorized by the user: use the generated banners on the GitHub profile. All 15 tests pass; synchronized the latest automated metrics before committing. Publishing the themed banner assets and generator integration to origin/main.
+
+## SoundShift and FolderPainter swap - December 28
+- Swapped `FolderPainter` into the top square `main` row (position 3, alongside PocketMC and MSM) and `SoundShift` into the bottom landscape `gallery` row (position 1, alongside StudySage and ServerPulse, labeled `Rust · Tauri · React`).
+- Replaced `assets/project-art/folderpainter.png` with the user-approved `1254x1254` square poster composed from the transparent `FolderPainter/docs/logo.png` and Inter typography (warm peach/apricot waves, floating pastel folders, `Color • Customize • Organize` pill).
+- Replaced `assets/project-art/soundshift.png` with the `1344x756` 16:9 landscape poster (`SoundShift` logo/title/pill on the left, unclipped Spotify/YouTube Music transfer mockup on the right over mint/ice-blue ribbons).
+- Added `source/feature-folderpainter-{dark,light}.svg` and `source/gallery-soundshift-{dark,light}.svg`; updated `scripts/build_composed.py`, `scripts/build_cards.py`, `scripts/make_readme.py`, `README.md`, `PROJECT-ARTWORK.md`, and `tests/test_readme_layout.py`.
+- Synced `scripts/make_readme.py` with commit `0ad650d`'s bio-image removal (`---`) so `python scripts/make_readme.py` reproduces `README.md` without reverting that commit.
+- Note: `desktop.ini` remains untracked as before.
+- Tests and checks: row-order test `test_requested_project_rows` was observed failing before implementation; all 15 tests pass after rebuilding. XML parsing passed for 54 asset SVGs + 6 composed SVGs, and all 60 README image refs exist. Dark and light previews (`.preview-projects-dark.png`, `.preview-projects-light.png`) were rendered via headless Chrome and visually inspected.
+- CI caveat: `cairosvg` is not installed in the local Python environments, so CI's `cairosvg.svg2png` rasterization check has not been run locally.
+- Changes are local, uncommitted, and not pushed. Next action: user reviews the swapped previews and confirms commit/push to `origin/main`.

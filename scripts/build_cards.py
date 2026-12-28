@@ -15,11 +15,11 @@ CARDS = {
     'main': [
         ('pocketmc', 'PocketMC', 'https://github.com/PocketMC/pocket-mc-windows', 0, 0, 248, 350),
         ('msm', 'MSM', 'https://github.com/sizwinz/MSM-minecraft-server-manager-termux', 248, 0, 248, 350),
-        ('soundshift', 'SoundShift', 'https://github.com/sizwinz/SoundShift', 496, 0, 248, 350),
+        ('folderpainter', 'FolderPainter', 'https://github.com/sizwinz/FolderPainter', 496, 0, 248, 350),
         ('ds-labs', 'DS Labs', 'https://github.com/DS-labs-33', 0, 350, 744, 115),
     ],
     'gallery': [
-        ('folderpainter', 'FolderPainter', 'https://github.com/sizwinz/FolderPainter', 0, 0, 248, 275),
+        ('soundshift', 'SoundShift', 'https://github.com/sizwinz/SoundShift', 0, 0, 248, 275),
         ('studysage', 'StudySage', 'https://github.com/sizwinz/StudySage-Offline-Online-AI-Note-Assistant', 248, 0, 248, 275),
         ('serverpulse', 'ServerPulse', 'https://github.com/sizwinz/ServerPulse', 496, 0, 248, 275),
         ('watchmark', 'WatchMark', 'https://github.com/sizwinz/WatchMark', 0, 275, 248, 115),

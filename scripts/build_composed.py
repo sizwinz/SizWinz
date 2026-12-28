@@ -17,11 +17,11 @@ DEST = ROOT / "assets"
 DEST.mkdir(exist_ok=True)
 SRC = {
     "main": [
-        "source/feature-pocketmc", "source/feature-msm", "source/feature-soundshift",
+        "source/feature-pocketmc", "source/feature-msm", "source/feature-folderpainter",
         "source/info-0",
     ],
     "gallery": [
-        "source/gallery-folderpainter", "source/gallery-studysage",
+        "source/gallery-soundshift", "source/gallery-studysage",
         "source/gallery-serverpulse", "source/info-small-0",
         "source/info-pocketmc-platforms", "source/info-skyblock",
         "source/info-skillwise", "source/info-campus", "source/archive",
@@ -38,7 +38,7 @@ XML_NS = "http://www.w3.org/2000/svg"
 
 PROJECT_ART = {
     'feature-pocketmc': 'pocketmc', 'feature-msm': 'msm',
-    'feature-soundshift': 'soundshift', 'gallery-folderpainter': 'folderpainter',
+    'feature-folderpainter': 'folderpainter', 'gallery-soundshift': 'soundshift',
     'gallery-studysage': 'studysage', 'feature-studysage': 'studysage', 'gallery-gitfetch': 'gitfetch',
     'gallery-skillwise': 'skillwise', 'gallery-serverpulse': 'serverpulse',
     'hackathon-schemesetu': 'schemesetu', 'hackathon-ecospot': 'ecospot',

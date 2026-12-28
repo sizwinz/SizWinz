@@ -50,8 +50,8 @@ The stats panel and automatic metrics workflow continue to use the same data.
 
 
 ## Generated banners - December 2026
-Built-in imagegen created the replacement SoundShift and FolderPainter artwork.
-- SoundShift: square premium poster matching the existing PocketMC family; preserve the real silver S/music-note logo, white background, mint/ice-blue ribbons, playlist sheets, prominent SoundShift title, Spotify ↔ YouTube Music subtitle, Move • Match • Sync feature pill. Keep branding readable at card size.
-- FolderPainter: landscape 16:9 banner matching ServerPulse; preserve the golden folder/brush logo, peach/apricot palette, prominent FolderPainter title and Windows Folder Customization subtitle, Color • Customize • Organize feature strip, with a right-side app mockup based on the supplied actual screenshot. The banner is promotional artwork, not an unmodified screenshot.
+Swapped **FolderPainter** into the top square feature row and **SoundShift** into the bottom landscape gallery row:
+- FolderPainter: square 1:1 poster matching the PocketMC family; preserves the golden folder/brush logo on a soft white icon tile, warm peach/apricot/gold flowing waves, pastel floating folders, prominent FolderPainter wordmark, Windows Folder Customization subtitle, and Color • Customize • Organize pill. Composed cleanly from the real transparent logo and Inter typography.
+- SoundShift: landscape 16:9 poster matching ServerPulse; preserves the sculpted silver S/music-note logo, SoundShift title, Spotify ↔ YouTube Music subtitle, and Move • Match • Sync pill on the left, paired with a light two-way playlist transfer window on the right over airy mint and ice-blue waves.
 
-Final full-resolution assets: assets/project-art/soundshift.png and assets/project-art/folderpainter.png. Cards embed the full PNGs, and original generated outputs remain in the Codex generated_images directory.
+Final full-resolution assets: `assets/project-art/folderpainter.png` and `assets/project-art/soundshift.png`. Cards embed the full PNGs.

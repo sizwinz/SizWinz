@@ -23,8 +23,8 @@ class ReadmeLayoutTests(unittest.TestCase):
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
         from build_cards import CARDS
-        self.assertEqual([c[0] for c in CARDS['main']], ['pocketmc', 'msm', 'soundshift', 'ds-labs'])
-        self.assertEqual([c[0] for c in CARDS['gallery']], ['folderpainter', 'studysage', 'serverpulse', 'watchmark', 'pocketmc-linux', 'skyblock', 'skillwise', 'campus', 'repositories'])
+        self.assertEqual([c[0] for c in CARDS['main']], ['pocketmc', 'msm', 'folderpainter', 'ds-labs'])
+        self.assertEqual([c[0] for c in CARDS['gallery']], ['soundshift', 'studysage', 'serverpulse', 'watchmark', 'pocketmc-linux', 'skyblock', 'skillwise', 'campus', 'repositories'])
 
     def test_generated_banner_fills_each_new_project_cover(self):
         import base64
@@ -38,8 +38,8 @@ class ReadmeLayoutTests(unittest.TestCase):
             (dest / 'project-art').mkdir()
             payload = b'generated banner fixture'
             expected = 'data:image/png;base64,' + base64.b64encode(payload).decode()
-            for slug, source, bounds in [('soundshift', 'feature-soundshift', (32, 35, 560, 548)),
-                                          ('folderpainter', 'gallery-folderpainter', (32, 24, 560, 325))]:
+            for slug, source, bounds in [('folderpainter', 'feature-folderpainter', (32, 35, 560, 548)),
+                                          ('soundshift', 'gallery-soundshift', (32, 24, 560, 325))]:
                 (dest / 'project-art' / (slug + '.png')).write_bytes(payload)
                 raw = '<path d="M0 0"/><text y="636">Project</text>'
                 with patch.object(build_composed, 'DEST', dest):
