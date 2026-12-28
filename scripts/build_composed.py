@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from build_stats import FONT_DISPLAY, FONT_MONO, font_styles
+from build_stats import FONT_DISPLAY, FONT_MONO, FONT_SANS, font_styles
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "assets"
@@ -216,6 +216,48 @@ def connection_details(group: str, theme: str) -> str:
     )
 
 
+COMPACT_GALLERY_CARDS = {
+    'source/info-small-0',
+    'source/info-pocketmc-platforms',
+    'source/info-skyblock',
+    'source/info-skillwise',
+    'source/info-campus',
+    'source/archive',
+}
+
+
+def style_compact_card(raw: str, name: str, theme: str) -> str:
+    root = ET.fromstring(f'<svg xmlns="{XML_NS}">{raw}</svg>')
+    ET.register_namespace('', XML_NS)
+    accent = THEMES[theme][1]
+    extra = []
+    for text in root:
+        if not text.tag.endswith('text'):
+            continue
+        label = ''.join(text.itertext()).strip()
+        if text.get('y') == '72':
+            text.set('font-family', FONT_DISPLAY)
+            text.set('font-size', '33')
+            text.set('font-weight', '700')
+            text.set('letter-spacing', '-0.4')
+            text.set('y', '78')
+            if name == 'source/archive':
+                text.set('fill', accent)
+        elif text.get('y') == '126':
+            text.set('font-family', FONT_SANS)
+            text.set('font-size', '25')
+            text.set('font-weight', '500')
+            text.set('y', '121')
+            if name == 'source/archive' and label.endswith('→'):
+                text.text = label.rstrip('→').strip()
+                text.set('x', '298')
+                extra.append(
+                    f'<path d="M462 113H486M479 106L486 113L479 120" stroke="{accent}" '
+                    f'stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+                )
+    return ''.join(ET.tostring(e, encoding='unicode') for e in root) + ''.join(extra)
+
+
 def embed(name: str, theme: str, x: int, y: int,
           width: float, height: float, view_box: str,
           strip_hack_routes: bool = False) -> str:
@@ -223,13 +265,9 @@ def embed(name: str, theme: str, x: int, y: int,
     raw = path.read_text(encoding="utf-8")
     raw = raw[raw.index(">") + 1:].rstrip()
     raw = raw.rsplit("</svg>", 1)[0]
-    if name == 'assets/connected-info-campus':
-        # Use the same compact frame geometry as its new row companions.
-        raw = (ROOT / f'source/info-0-{theme}.svg').read_text(encoding='utf-8')
-        raw = raw[raw.index('>') + 1:].rsplit('</svg>', 1)[0]
-        raw = raw.replace('DS Labs', 'Campus Assistant').replace(
-            'Products made to be used.', 'Multilingual campus helper.')
-    if name in ('source/info-0', 'source/archive', 'source/closing'):
+    if name in COMPACT_GALLERY_CARDS:
+        raw = style_compact_card(raw, name, theme)
+    if name in ('source/info-0', 'source/closing'):
         root = ET.fromstring(f'<svg xmlns="{XML_NS}">{raw}</svg>')
         accent = THEMES[theme][1]
         for text in root:
@@ -240,8 +278,6 @@ def embed(name: str, theme: str, x: int, y: int,
                 text.set('font-size', '50'); text.set('font-weight', '700')
                 text.set('letter-spacing', '2'); text.set('fill', accent)
                 text.set('y', '78')
-            elif text.text == 'More repositories':
-                text.set('fill', accent)
             elif name == 'source/closing':
                 text.set('font-family', FONT_MONO)
                 text.set('font-size', '23')
@@ -286,7 +322,8 @@ def compose(group: str, theme: str) -> str:
     elif group == "gallery":
         height = 591
         body = (
-            route("M372 10V30M124 30H620M124 30V48M372 30V48M620 30V48", wire)
+            font_styles()
+            + route("M372 10V30M124 30H620M124 30V48M372 30V48M620 30V48", wire)
             + route("M124 225V288M372 225V288M620 225V288M124 262H620", wire)
             + route("M124 345V377H620V345M372 345V377M248 377V403M496 377V403", wire)
             + route("M248 460V492H496V460M372 492V519", wire)
