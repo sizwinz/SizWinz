@@ -111,7 +111,8 @@ I want to achieve ambitious goals for the products I am involved with, but I als
 
 | Quote | Author |
 | --- | --- |
-| Become an expert in one thing and then build multiple income streams out of that one thing. | Raj Shamani |
+| If you let people's perception of you dictate your behavior, you will never grow as a person. But if you leave yourself open to experience, despite what others think, then you will learn and grow. | Mr. Feeny (Boy Meets World) |
+| You don't have to be the most impressive person in the room, Be the Most curious one. | Robert Greene |
 | Give people wonderful tools and they'll do wonderful things. | Apple |
 | Ever tried? Ever failed? No matter. Try again. Fail again. Fail better. | Samuel Beckett |
 | I think it's very important to have a feedback loop, where you're constantly thinking about what you've done and how you could be doing it better. | Elon Musk |
